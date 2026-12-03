@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- EDIT: title, description and social tags -->
+<title>Your Name · Things that hum</title>
+<meta name="description" content="A portfolio template where sand arranges itself into patterns under vibration.">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="Your Name · Things that hum">
+<meta property="og:description" content="A portfolio template where sand arranges itself into patterns under vibration.">
+<link rel="stylesheet" href="css/base.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.js" } }
+</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<!-- Inline gem used by the intro, the project list and the tab. Colour comes from CSS `color`. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="gem" viewBox="0 0 100 100">
+    <polygon points="50,6 86,28 86,72 50,94 14,72 14,28" fill="currentColor"/>
+    <polygon points="50,6 86,28 50,44 14,28" fill="#fff" opacity=".38"/>
+    <polygon points="14,28 50,44 50,94 14,72" fill="#000" opacity=".28"/>
+    <polygon points="86,28 50,44 50,94 86,72" fill="#000" opacity=".1"/>
+    <polygon points="50,6 62,20 50,44 38,20" fill="#fff" opacity=".4"/>
+  </symbol>
+</svg>
+
+<canvas id="sand" aria-hidden="true"></canvas>
+
+<!-- Intro overlay. Remove it, or set intro: false in config.js, to open straight into the page. -->
+<div id="intro" class="intro" role="dialog" aria-modal="true" aria-labelledby="intro-title">
+  <h1 id="intro-title" class="intro__title">Hold to set the sand vibrating</h1>
+  <button id="stone" class="stone" type="button" aria-describedby="intro-hint">
+    <span class="stone__ring" aria-hidden="true"></span>
+    <svg class="stone__gem" aria-hidden="true"><use href="#gem"/></svg>
+    <span class="sr">Hold the stone</span>
+  </button>
+  <p id="intro-hint" class="intro__hint">Hold the stone or the space bar</p>
+  <button id="skip" class="pill" type="button">Enter quietly</button>
+</div>
+
+<header class="top">
+  <a class="top__logo" href="#top">Your Name</a>
+  <nav class="top__nav" aria-label="Main">
+    <a href="#work">Work</a><a href="#notes">Notes</a><a href="#about">About</a><a href="#contact">Contact</a>
+  </nav>
+  <div class="top__tools">
+    <button id="sound" class="pill" type="button" aria-pressed="false">Sound</button>
+    <button id="rest" class="pill" type="button" aria-pressed="false">Rest</button>
+  </div>
+</header>
+
+<main id="content">
+  <!-- Every <section data-mode="n,m"> picks the vibration pattern (two integers, 1 to 12) shown while it is in view. -->
+  <section id="top" class="hero" data-mode="1,2">
+    <p class="hero__lead">Portfolio template</p>
+    <h2 class="hero__title">I make things that hum.</h2>
+    <p class="hero__text">Hi, I'm Your Name. I build small tools, sounds and stories. Replace this text with one honest sentence about what you do.</p>
+  </section>
+
+  <section id="work" class="block" data-mode="3,5">
+    <h2 class="block__title">Work</h2>
+    <ul class="works">
+      <!-- EDIT: one <li> per project. Set the gem colour with --gem. -->
+      <li class="work" style="--gem:#1fb37f">
+        <svg class="work__gem" aria-hidden="true"><use href="#gem"/></svg>
+        <div>
+          <h3><a href="#">Project one</a></h3>
+          <p>One sentence on what it is and why it exists. Keep it plain.</p>
+          <p class="tags">Web · Audio · Open source</p>
+        </div>
+      </li>
+      <li class="work" style="--gem:#3a66e0">
+        <svg class="work__gem" aria-hidden="true"><use href="#gem"/></svg>
+        <div>
+          <h3><a href="#">Project two</a></h3>
+          <p>Another project. Say what you made, not how great it is.</p>
+          <p class="tags">Python · Local AI</p>
+        </div>
+      </li>
+      <li class="work" style="--gem:#d02a4a">
+        <svg class="work__gem" aria-hidden="true"><use href="#gem"/></svg>
+        <div>
+          <h3><a href="#">Project three</a></h3>
+          <p>A third one, maybe a talk, a video or a paper.</p>
+          <p class="tags">Video · Writing</p>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section id="notes" class="block" data-mode="4,7">
+    <h2 class="block__title">Notes</h2>
+    <ul class="notes">
+      <li><time datetime="2026-11-01">1 Nov 2026</time><a href="#">What I learned shipping a small tool</a><span>4 min</span></li>
+      <li><time datetime="2026-09-14">14 Sep 2026</time><a href="#">Why the sand moves toward the quiet lines</a><span>6 min</span></li>
+      <li><time datetime="2026-06-30">30 Jun 2026</time><a href="#">Notes from a week without notifications</a><span>3 min</span></li>
+    </ul>
+  </section>
+
+  <section id="about" class="block" data-mode="2,9">
+    <h2 class="block__title">About</h2>
+    <div class="about">
+      <p>Two short paragraphs are enough. Say where you come from, what you work on now and what you want to do next.</p>
+      <p>Mention one thing outside work. It makes a profile feel like a person.</p>
+      <ul class="facets">
+        <li>Building</li><li>Teaching</li><li>Sound</li><li>Open source</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="contact" class="block block--last" data-mode="6,6">
+    <h2 class="block__title">Contact</h2>
+    <p class="contact"><a href="mailto:you@example.com">you@example.com</a></p>
+    <p class="contact contact--small"><a href="https://github.com/your-name">GitHub</a> · <a href="https://x.com/your-name">X</a></p>
+    <p class="foot">Sand moved by vibration. Built with the <a href="https://github.com/Jeuners/resonance-sand">resonance-sand</a> template (MIT).</p>
+  </section>
+</main>
+
+<aside id="panel" class="panel" aria-label="Sand settings" inert>
+  <header class="panel__head">
+    <h2>Tune the sand</h2>
+    <button type="button" class="panel__close" aria-label="Close panel">×</button>
+  </header>
+  <div class="panel__body"></div>
+  <p class="panel__foot">Press P to show or hide this panel. Settings are saved in your browser. Keys 1 to 6 jump between patterns.</p>
+</aside>
+<button id="panel-tab" class="panel-tab" type="button" aria-expanded="false" aria-controls="panel">
+  <svg aria-hidden="true" style="color:#1fb37f"><use href="#gem"/></svg>
+  <span>Sand</span>
+</button>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
